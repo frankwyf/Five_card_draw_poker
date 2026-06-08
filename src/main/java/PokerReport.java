@@ -205,9 +205,10 @@ public class PokerReport {
       writer.println("    </div>");
       writer.println("    <div class=\"card\">");
       writer.println("      <h2>Auto Insights</h2>");
+        double meanAbsError = meanError(rows);
       writer.printf(
           "      <p>Mean absolute error across ranks: <strong>%.4f%%</strong></p>%n",
-          meanError(rows)
+          meanAbsError
       );
       writer.println("      <ul>");
       for (Row row : topErrorRows(rows, 3)) {
@@ -221,6 +222,15 @@ public class PokerReport {
         );
       }
       writer.println("      </ul>");
+          writer.println("      <h3>Suggested Next Run</h3>");
+          writer.printf(
+            "      <p><strong>Simulation:</strong> %s</p>%n",
+            recommendSimulationCommand(meanAbsError)
+          );
+          writer.printf(
+            "      <p><strong>Stability:</strong> %s</p>%n",
+            recommendExperimentCommand(meanAbsError)
+          );
       writer.println("    </div>");
       writer.println("    <div class=\"card\">");
       writer.println("      <h2>Detailed Comparison</h2>");
@@ -307,6 +317,26 @@ public class PokerReport {
     });
     int size = Math.min(limit, sorted.size());
     return sorted.subList(0, size);
+  }
+
+  private static String recommendSimulationCommand(double meanAbsError) {
+    if (meanAbsError >= 0.8) {
+      return "./gradlew simulateAndRenderReport -PreportTrials=120000";
+    }
+    if (meanAbsError >= 0.4) {
+      return "./gradlew simulateAndRenderReport -PreportTrials=60000";
+    }
+    return "./gradlew simulateAndRenderReport -PreportTrials=30000";
+  }
+
+  private static String recommendExperimentCommand(double meanAbsError) {
+    if (meanAbsError >= 0.8) {
+      return "./gradlew runStabilityExperiment -PexperimentRuns=30 -PexperimentTrials=8000";
+    }
+    if (meanAbsError >= 0.4) {
+      return "./gradlew runStabilityExperiment -PexperimentRuns=20 -PexperimentTrials=6000";
+    }
+    return "./gradlew runStabilityExperiment -PexperimentRuns=12 -PexperimentTrials=5000";
   }
 
   private static String prettyRank(String rank) {

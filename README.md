@@ -1,5 +1,10 @@
 # Five-Card Draw Poker in Java
 
+[![CI](https://github.com/frankwyf/Five_card_draw_poker/actions/workflows/ci.yml/badge.svg)](https://github.com/frankwyf/Five_card_draw_poker/actions/workflows/ci.yml)
+[![Release Artifacts](https://github.com/frankwyf/Five_card_draw_poker/actions/workflows/release-artifacts.yml/badge.svg)](https://github.com/frankwyf/Five_card_draw_poker/actions/workflows/release-artifacts.yml)
+[![Java](https://img.shields.io/badge/Java-8%2B-0b7285)](https://adoptium.net/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-1f8a3b.svg)](LICENSE)
+
 A clean Java implementation of five-card draw poker mechanics, hand analysis, and Monte Carlo statistics.
 
 This project is maintained as an open-source portfolio piece focused on:
@@ -87,6 +92,13 @@ To generate an HTML report from CSV:
 	.\gradlew.bat renderReport
 
 Default report path: build/stats-report.html
+
+Report now includes:
+
+- Distribution bars
+- Empirical vs theoretical curve
+- Auto insights with top error ranks
+- Suggested next experiment parameters
 
 One-click simulation + report pipeline:
 

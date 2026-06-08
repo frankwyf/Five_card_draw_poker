@@ -38,3 +38,5 @@ All notable changes to this project are documented in this file.
 - Upgraded HTML report with curve comparison and error heat styling
 - Added automatic report insights section for top-error rank interpretation
 - Added parameterized Gradle task inputs for configurable simulations/experiments
+- Added README badges for CI/release/license/runtime visibility
+- Added report-level suggested next-run commands based on mean absolute error
