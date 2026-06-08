@@ -77,6 +77,13 @@ application {
   }
 }
 
+tasks.register('playChallenge', JavaExec) {
+  group = 'application'
+  description = 'Runs interactive five-card draw challenge mode.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'PokerChallenge'
+}
+
 // Generation of project archive
 
 task submission(type: Zip) {

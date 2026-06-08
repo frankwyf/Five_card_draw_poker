@@ -9,6 +9,12 @@ This project is maintained as an open-source portfolio piece focused on:
 - Automated quality checks
 - Reproducible build and test pipelines
 
+## Highlights
+
+- Interactive challenge mode with one-draw decisions across multiple rounds
+- Full hand ranking spectrum (High Card to Royal Flush)
+- Simulation output exportable to CSV for downstream DA/AI analysis
+
 ## DA/AI Career Relevance
 
 This repository is designed as a foundation-skills proof point for DA/AI roles.
@@ -68,6 +74,22 @@ macOS/Linux:
 
 Default runtime arguments produce a log at build/log.txt.
 
+To also export summary metrics as CSV:
+
+	.\gradlew.bat run --args="build/log.txt 10000 build/stats.csv"
+
+The CSV can be loaded into Python, R, or BI tools for further analysis.
+
+### Play Interactive Challenge Mode
+
+Windows:
+
+	.\gradlew.bat playChallenge
+
+macOS/Linux:
+
+	./gradlew playChallenge
+
 ### Custom Simulation Run
 
 The main class accepts:
@@ -102,6 +124,8 @@ This repository demonstrates practical Java skills beyond syntax:
 - Shipping a project with open-source hygiene and CI automation
 
 For DA/AI applications, it also shows the ability to connect code correctness with measurable statistical outputs.
+
+The added challenge mode demonstrates product thinking: same domain model, different user-facing experience.
 
 ## Contributing
 

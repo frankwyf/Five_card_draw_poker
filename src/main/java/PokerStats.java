@@ -1,6 +1,8 @@
 ﻿import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintWriter;
+import java.util.EnumMap;
+import java.util.Map;
 
 import static java.lang.System.out;
 
@@ -18,13 +20,7 @@ public class PokerStats {
   private final String logFilename;
   private final int numTrials;
 
-  private int pair = 0;
-  private int twoPairs = 0;
-  private int threeOfAKind = 0;
-  private int fourOfAKind = 0;
-  private int fullHouse = 0;
-  private int flush = 0;
-  private int straight = 0;
+  private final Map<PokerHand.HandRank, Integer> rankCounts;
 
   public PokerStats(String filename) {
     this(filename, DEFAULT_TRIALS);
@@ -36,6 +32,8 @@ public class PokerStats {
       throw new IllegalArgumentException("Number of trials must be positive.");
     }
     numTrials = trials;
+    rankCounts = new EnumMap<>(PokerHand.HandRank.class);
+    resetCounters();
   }
 
   public void runTrials() throws FileNotFoundException {
@@ -53,13 +51,10 @@ public class PokerStats {
   }
 
   private void resetCounters() {
-    pair = 0;
-    twoPairs = 0;
-    threeOfAKind = 0;
-    fourOfAKind = 0;
-    fullHouse = 0;
-    flush = 0;
-    straight = 0;
+    rankCounts.clear();
+    for (PokerHand.HandRank rank : PokerHand.HandRank.values()) {
+      rankCounts.put(rank, 0);
+    }
   }
 
   private PokerHand createHand(Deck deck) {
@@ -71,60 +66,42 @@ public class PokerStats {
   }
 
   private void checkForScoringHand(PokerHand hand, PrintWriter log) {
+    PokerHand.HandRank rank = hand.rank();
     log.print(hand);
-    if (hand.isPair()) {
-      log.println("   Pair");
-      ++pair;
-    }
-    else if (hand.isTwoPairs()) {
-      log.println("   2 Pairs");
-      ++twoPairs;
-    }
-    else if (hand.isThreeOfAKind()) {
-      log.println("   3 of a Kind");
-      ++threeOfAKind;
-    }
-    else if (hand.isFourOfAKind()) {
-      log.println("   4 of a Kind");
-      ++fourOfAKind;
-    }
-    else if (hand.isFullHouse()) {
-      log.println("   Full House");
-      ++fullHouse;
-    }
-    else if (hand.isFlush()) {
-      log.println("   Flush");
-      ++flush;
-    }
-    else if (hand.isStraight()) {
-      log.println("   Straight");
-      ++straight;
-    }
-    else {
-      log.println();
-    }
+    log.printf("   %s\n", rank.getLabel());
+    rankCounts.put(rank, rankCounts.get(rank) + 1);
   }
 
   public void showResults() {
     int hands = HANDS_PER_TRIAL * numTrials;
     out.printf("\n%,d hands dealt\n\n", hands);
 
-    out.printf("P(Pair)            = %6.3f%%\n", 100.0*pair/hands);
-    out.printf("P(Two Pair)        = %6.3f%%\n", 100.0*twoPairs/hands);
-    out.printf("P(Three of a Kind) = %6.3f%%\n", 100.0*threeOfAKind/hands);
-    out.printf("P(Straight)        = %6.3f%%\n", 100.0*straight/hands);
-    out.printf("P(Flush)           = %6.3f%%\n", 100.0*flush/hands);
-    out.printf("P(Full House)      = %6.3f%%\n", 100.0*fullHouse/hands);
-    out.printf("P(Four of a Kind)  = %6.3f%%\n", 100.0*fourOfAKind/hands);
+    for (PokerHand.HandRank rank : PokerHand.HandRank.values()) {
+      int count = rankCounts.get(rank);
+      out.printf("P(%-15s) = %8.4f%% (%7d)\n", rank.getLabel(), 100.0 * count / hands, count);
+    }
+  }
+
+  public void writeCsv(String filename) throws FileNotFoundException {
+    int hands = HANDS_PER_TRIAL * numTrials;
+    try (PrintWriter writer = new PrintWriter(new File(filename))) {
+      writer.println("hand_rank,count,probability_percent");
+      for (PokerHand.HandRank rank : PokerHand.HandRank.values()) {
+        int count = rankCounts.get(rank);
+        writer.printf("%s,%d,%.6f\n", rank.name(), count, 100.0 * count / hands);
+      }
+    }
   }
 
   public static void main(String[] args) {
 
     PokerStats stats = null;
 
-    if (args.length < 1 || args.length > 2) {
+    if (args.length < 1 || args.length > 3) {
       System.err.println("Error: invalid command line arguments");
-      System.err.println("Filename required, optionally followed by number of trials");
+      System.err.println(
+          "Filename required, optionally followed by number of trials and CSV output path"
+      );
       System.exit(1);
     }
 
@@ -132,7 +109,7 @@ public class PokerStats {
       if (args.length == 1) {
         stats = new PokerStats(args[0]);
       }
-      else {
+      else if (args.length >= 2) {
         int trials = Integer.parseInt(args[1]);
         stats = new PokerStats(args[0], trials);
       }
@@ -146,6 +123,9 @@ public class PokerStats {
       Card.useFancySymbols(true);
       stats.runTrials();
       stats.showResults();
+      if (args.length == 3) {
+        stats.writeCsv(args[2]);
+      }
     }
     catch (FileNotFoundException error) {
       System.err.printf("Error: %s\n", error.getMessage());

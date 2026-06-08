@@ -1,6 +1,8 @@
 ﻿import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
@@ -18,6 +20,35 @@ public class PokerHand extends CardCollection {
         THREE_OF_A_KIND,
         FOUR_OF_A_KIND,
         FULL_HOUSE
+    }
+
+    public enum HandRank {
+        HIGH_CARD("High Card", 0),
+        PAIR("Pair", 1),
+        TWO_PAIRS("Two Pairs", 2),
+        THREE_OF_A_KIND("Three of a Kind", 3),
+        STRAIGHT("Straight", 4),
+        FLUSH("Flush", 5),
+        FULL_HOUSE("Full House", 6),
+        FOUR_OF_A_KIND("Four of a Kind", 7),
+        STRAIGHT_FLUSH("Straight Flush", 8),
+        ROYAL_FLUSH("Royal Flush", 9);
+
+        private final String label;
+        private final int score;
+
+        HandRank(String label, int score) {
+            this.label = label;
+            this.score = score;
+        }
+
+        public String getLabel() {
+            return label;
+        }
+
+        public int getScore() {
+            return score;
+        }
     }
 
     /**
@@ -123,6 +154,70 @@ public class PokerHand extends CardCollection {
 
     public boolean isFullHouse() {
         return hasFiveCards() && classifyByRank() == HandType.FULL_HOUSE;
+    }
+
+    public boolean isStraightFlush() {
+        return hasFiveCards() && isStraight() && isFlush();
+    }
+
+    public boolean isRoyalFlush() {
+        return isStraightFlush() && cards.stream()
+                .map(Card::getRank)
+                .anyMatch(rank -> rank == Card.Rank.ACE) && cards.stream()
+                .map(Card::getRank)
+                .anyMatch(rank -> rank == Card.Rank.KING);
+    }
+
+    public HandRank rank() {
+        if (!hasFiveCards()) {
+            return HandRank.HIGH_CARD;
+        }
+        if (isRoyalFlush()) {
+            return HandRank.ROYAL_FLUSH;
+        }
+        if (isStraightFlush()) {
+            return HandRank.STRAIGHT_FLUSH;
+        }
+        if (isFourOfAKind()) {
+            return HandRank.FOUR_OF_A_KIND;
+        }
+        if (isFullHouse()) {
+            return HandRank.FULL_HOUSE;
+        }
+        if (isFlush()) {
+            return HandRank.FLUSH;
+        }
+        if (isStraight()) {
+            return HandRank.STRAIGHT;
+        }
+        if (isThreeOfAKind()) {
+            return HandRank.THREE_OF_A_KIND;
+        }
+        if (isTwoPairs()) {
+            return HandRank.TWO_PAIRS;
+        }
+        if (isPair()) {
+            return HandRank.PAIR;
+        }
+        return HandRank.HIGH_CARD;
+    }
+
+    public int replaceCards(Deck deck, List<Integer> oneBasedPositions) {
+        if (!hasFiveCards()) {
+            throw new CardException("Can only replace cards for a complete five-card hand.");
+        }
+
+        Set<Integer> uniquePositions = new TreeSet<>(oneBasedPositions);
+        for (Integer position : uniquePositions) {
+            if (position == null || position < 1 || position > MAX_HAND_SIZE) {
+                throw new CardException("Card positions must be between 1 and 5.");
+            }
+        }
+
+        for (Integer oneBasedPosition : uniquePositions) {
+            cards.set(oneBasedPosition - 1, deck.deal());
+        }
+        return uniquePositions.size();
     }
 
     /**

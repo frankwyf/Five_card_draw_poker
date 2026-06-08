@@ -6,6 +6,8 @@
 - Statistical thinking: Monte Carlo simulation and empirical probability estimation
 - Engineering discipline: CI automation, style checks, and reproducible builds
 - Edge-case rigor: explicit handling for straights with low/high ace and duplicate-card protection
+- Product execution: adding an interactive mode without breaking core model boundaries
+- Data interoperability: CSV-ready simulation outputs for analytics workflows
 
 ## Suggested Interview Talking Points
 
@@ -16,6 +18,6 @@
 
 ## Next Evolution Toward AI/DA Portfolio
 
-- Add CSV output mode for simulation runs, then analyze distributions in Python notebooks
+- Load exported CSV in notebooks to visualize rank distributions and trend stability
 - Add confidence intervals for estimated hand probabilities
 - Compare empirical outcomes to theoretical probabilities and explain variance

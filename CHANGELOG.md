@@ -10,6 +10,9 @@ All notable changes to this project are documented in this file.
 - GitHub Actions CI workflow for build, tests, style check, and coverage artifact upload
 - Dependabot configuration for Gradle dependency updates
 - Additional unit tests for poker hand edge cases and PokerStats validation
+- Interactive challenge mode via PokerChallenge
+- New ranking tests for royal flush/straight flush and draw-phase replacement
+- Portfolio notes for DA/AI-oriented interview positioning
 
 ### Changed
 
@@ -21,3 +24,5 @@ All notable changes to this project are documented in this file.
 - Flattened source layout to src/main/java and src/test/java only
 - Removed all legacy academic/package naming from code and build config
 - Enhanced README messaging for DA/AI job portfolio positioning
+- Extended hand ranking API with straight flush and royal flush support
+- Refactored PokerStats to output all hand-rank probabilities and optional CSV summary
