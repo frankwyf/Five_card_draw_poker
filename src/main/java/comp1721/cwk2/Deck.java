@@ -2,44 +2,52 @@ package comp1721.cwk2;
 
 import java.util.Collections;
 
-// Implement Deck class here
-public class Deck extends CardCollection{
-    //default constructor that creates deck
-    Deck(){
-        for (int i = 0;i < Card.Suit.values().length;i++){
-            for (int j = 0;j < Card.Rank.values().length;j++){
-                cards.add(new Card(Card.Rank.values()[j],Card.Suit.values()[i]));
+/**
+ * Representation of a standard 52-card deck.
+ */
+public class Deck extends CardCollection {
+
+    /**
+     * Creates a deck in deterministic order: suit first, then rank.
+     */
+    public Deck() {
+        for (Card.Suit suit : Card.Suit.values()) {
+            for (Card.Rank rank : Card.Rank.values()) {
+                add(new Card(rank, suit));
             }
         }
     }
-    //size method that returns the number of cards in the deck
-    public int size(){return super.size();}
-    //check if the deck is empty or not
-    public boolean isEmpty(){return super.isEmpty();}
-    //check if the deck contains a certain card
-    public boolean contains(Card check) throws CardException{
-        return super.contains(check);
+
+    /**
+     * Discards all cards from this deck.
+     *
+     * @throws CardException if the deck is already empty
+     */
+    @Override
+    public void discard() {
+        if (isEmpty()) {
+            throw new CardException("Illegal to discard an empty deck.");
+        }
+        super.discard();
     }
-    //clean the deck
-    public void discard(){
-        if (!this.isEmpty()){
-            super.discard();
+
+    /**
+     * Deals the top card from the deck.
+     *
+     * @return The dealt card
+     * @throws CardException if the deck is empty
+     */
+    public Card deal() {
+        if (isEmpty()) {
+            throw new CardException("Deck is empty, cannot deal a card.");
         }
-        else {
-            throw new CardException("Illegal to discard an empty Deck!");
-        }
+        return cards.remove(0);
     }
-    //remove the first card in deck and returns it
-    public Card deal(){
-        if (!this.isEmpty()){
-            Card delete = cards.get(0);
-            cards.remove(0);
-            return delete;
-        }
-        else {
-            throw new CardException("Deck is empty! Can't deal a card!");
-        }
+
+    /**
+     * Shuffles the deck randomly.
+     */
+    public void shuffle() {
+        Collections.shuffle(cards);
     }
-    //rearrange the cards in the deck randomly
-    public void shuffle(){Collections.shuffle(cards);}
 }

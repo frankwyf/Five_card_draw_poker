@@ -1,202 +1,219 @@
 package comp1721.cwk2;
 
-
-
-import java.util.Comparator;
 import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
+/**
+ * Representation of a five-card draw poker hand.
+ */
+public class PokerHand extends CardCollection {
 
-// Implement PokerHand class here
-public class PokerHand extends CardCollection{
-    private String hand="";
-    //default constructor
-    PokerHand(){}
-    //constructor that specifies the cards
-    PokerHand(String card) throws CardException{
-        hand=card;
-        cards=new LinkedList<>();
-        String[] everycard = card.split(" ");
-        if (everycard.length > 5){
-            throw new CardException("Too many cards!");
+    private static final int MAX_HAND_SIZE = 5;
+
+    private enum HandType {
+        HIGH_CARD,
+        PAIR,
+        TWO_PAIRS,
+        THREE_OF_A_KIND,
+        FOUR_OF_A_KIND,
+        FULL_HOUSE
+    }
+
+    /**
+     * Creates an empty hand.
+     */
+    public PokerHand() {
+        cards = new LinkedList<>();
+    }
+
+    /**
+     * Creates a hand by parsing cards separated by spaces.
+     *
+     * @param cardCodes Card codes, for example "AC 3D 5H"
+     * @throws CardException if too many or duplicate cards are supplied
+     */
+    public PokerHand(String cardCodes) {
+        this();
+        if (cardCodes == null || cardCodes.isBlank()) {
+            return;
         }
-        else {
-            //check whether there is any repeated cards
-            for (String sub: everycard) {
-                Card add = new Card(sub);
-                cards.add(add);
-            }
+
+        String[] everyCard = cardCodes.trim().split("\\s+");
+        if (everyCard.length > MAX_HAND_SIZE) {
+            throw new CardException("Too many cards for a poker hand.");
+        }
+
+        for (String cardCode : everyCard) {
+            add(new Card(cardCode));
         }
     }
-    //return cards representation
+
+    /**
+     * Returns cards as a space-separated string.
+     *
+     * @return Hand string representation
+     */
     @Override
-    public String toString(){
-        StringBuilder out= new StringBuilder();
-        if (!cards.isEmpty()) {
-            for (Card c : cards) {
-                out.append(c.toString()).append(" ");
-            }
-            out = new StringBuilder(out.substring(0, out.length() - 1));
-        }
-        return out.toString();
+    public String toString() {
+        return cards.stream().map(Card::toString).collect(Collectors.joining(" "));
+    }
 
+    /**
+     * Discards all cards from this hand.
+     *
+     * @throws CardException if hand is already empty
+     */
+    @Override
+    public void discard() {
+        if (isEmpty()) {
+            throw new CardException("Illegal to discard an empty poker hand.");
+        }
+        super.discard();
     }
-    //size and discard methods
-    public int size(){return super.size();}
-    public void discard(){
-        if (!this.isEmpty()){
-            super.discard();
+
+    /**
+     * Returns all cards in this hand to a deck.
+     *
+     * @param deck Deck receiving discarded cards
+     * @throws CardException if hand is empty
+     */
+    public void discardTo(Deck deck) {
+        if (isEmpty()) {
+            throw new CardException("Illegal to discard an empty poker hand.");
         }
-        else {
-            throw new CardException("Illegal to discard an empty Poker hand!");
-        }
+
+        deck.cards.addAll(cards);
+        cards.clear();
+        deck.sort();
     }
-    //empty a specific deck of cards and return each of them
-    public void discardTo(Deck giveback){
-        if (!this.isEmpty()) {
-            giveback.cards.addAll(cards);
-            cards.clear();
-            giveback.sort();
-        }
-        else {
-            throw new CardException("Illegal to discard an empty Poker hand!");
-        }
-    }
-    //override the add method to deal with special situation
+
+    /**
+     * Adds one card to the hand.
+     *
+     * @param card Card to add
+     * @throws CardException if hand already has five cards or card is duplicate
+     */
     @Override
     public void add(Card card) {
-        if (cards.size() == 5){
-            throw new CardException("Full hand! Can't be add any more.");
+        if (size() == MAX_HAND_SIZE) {
+            throw new CardException("Hand is full, cannot add more cards.");
         }
-        //check for duplicate cards
-        if (hand.contains(card.toString())){
-            throw new CardException("Adding a duplicate card to a hand");
+        if (contains(card)) {
+            throw new CardException("Adding a duplicate card to a hand.");
         }
-        cards.add(card);
+        super.add(card);
     }
 
-    //prepare poker hand to be checked
-    public boolean checkLength(){
-        return cards.size() == 5;
+    public boolean isPair() {
+        return hasFiveCards() && classifyByRank() == HandType.PAIR;
     }
-    public int [] prepare(){
-        int pair=0;
-        int i;
-        int x=0;
-        int y=0;
-        int z=0;
-        int three=0;
-        for (Card candidate:cards){
-            i=0;
-            for (Card compare:cards){
-                if (candidate.getRank()==compare.getRank()){
-                    i+=1;
-                }
-            }
-            //a same card will be found match twice
-            if (i == 2 || i == 4){pair+=1;}
-            if (i == 3){three+=1;}
-            //or we should check whether the remaining three card are from three different ranks
-            else {
-                if(x==0){x+=1;}
-                else if(y==0){y+=1;}
-                else if(z==0){z+=1;}
-            }
+
+    public boolean isTwoPairs() {
+        return hasFiveCards() && classifyByRank() == HandType.TWO_PAIRS;
+    }
+
+    public boolean isThreeOfAKind() {
+        return hasFiveCards() && classifyByRank() == HandType.THREE_OF_A_KIND;
+    }
+
+    public boolean isFourOfAKind() {
+        return hasFiveCards() && classifyByRank() == HandType.FOUR_OF_A_KIND;
+    }
+
+    public boolean isFullHouse() {
+        return hasFiveCards() && classifyByRank() == HandType.FULL_HOUSE;
+    }
+
+    /**
+     * Tests whether all five cards share the same suit.
+     *
+     * @return true if this hand is a flush
+     */
+    public boolean isFlush() {
+        return hasFiveCards() &&
+                cards.stream().map(Card::getSuit).distinct().count() == 1;
+    }
+
+    /**
+     * Tests whether all five cards form a consecutive rank sequence.
+     *
+     * @return true if this hand is a straight (including A-2-3-4-5 and T-J-Q-K-A)
+     */
+    public boolean isStraight() {
+        if (!hasFiveCards()) {
+            return false;
         }
-        return new int[]{pair,x,y,z,three};
-    }
 
-    /* predication methods to check that whether a hand is one of the specific type as it is named.
-       Count through the whole poker hand first, then decided the type of the hand*/
+        List<Integer> rankOrdinals = cards.stream()
+                .map(card -> card.getRank().ordinal())
+                .distinct()
+                .sorted()
+                .collect(Collectors.toList());
 
-    public boolean isPair(){
-        if (checkLength()){
-            return prepare()[0] == 2 && prepare()[1] == 1 && prepare()[2] == 1 && prepare()[3] == 1;
+        if (rankOrdinals.size() != MAX_HAND_SIZE) {
+            return false;
         }
-        else {return false;}
-    }
 
-    public boolean isTwoPairs(){
-        if (checkLength()){
-            return prepare()[0] == 4 && prepare()[1] == 1;
-        }
-        else {return false;}
-    }
-
-    public boolean isFourOfAKind(){
-        if (checkLength()){
-            return prepare()[0] == 4 && prepare()[1] == 1;
-        }
-        else {return false;}
-    }
-
-    public boolean isThreeOfAKind(){
-        if (checkLength()){
-            return prepare()[1] == 1 && prepare()[2] == 1 && prepare()[4] == 3 && !isFullHouse();
-        }
-        else {return false;}
-    }
-
-    public boolean isFullHouse(){
-        if (checkLength()){
-            int i;
-            int sameRank=0;
-            for (Card every:cards){
-                i=0;
-                for (Card compare:cards){
-                    if (every.getRank()==compare.getRank()){
-                        i+=1;
-                    }
-                    if (i==2 || i==3){
-                        sameRank+=1;
-                    }
-                }
-            }
-            return sameRank == 14;
-        }
-        else {return false;}
-    }
-
-    //check if all the five cards are in the same suit
-    public boolean isFlush(){
-        if (checkLength()){
-            for (Card every:cards){
-                for (Card compare:cards){
-                    if (every.getSuit() != compare.getSuit()){
-                        return false;
-                    }
-                }
-            }
+        if (isConsecutive(rankOrdinals)) {
             return true;
         }
-        else{return false;}
+
+        if (!rankOrdinals.contains(Card.Rank.ACE.ordinal())) {
+            return false;
+        }
+
+        List<Integer> aceHighOrdinals = rankOrdinals.stream()
+                .map(value -> value == Card.Rank.ACE.ordinal() ? Card.Rank.values().length : value)
+                .sorted()
+                .collect(Collectors.toList());
+        return isConsecutive(aceHighOrdinals);
     }
 
+    private boolean hasFiveCards() {
+        return size() == MAX_HAND_SIZE;
+    }
 
-    public boolean isStraight(){
-        if (checkLength()){
-            //first, we need to re-arrange the order of the hand
-            cards.sort(new Comparator<Card>() {
-                @Override
-                public int compare(Card o1, Card o2) {
-                    Card.Rank rank1=o1.getRank();
-                    Card.Rank rank2=o2.getRank();
-                    return rank1.compareTo(rank2);
-                }
-            });
-            //a sorted sequence should have every element increase by one
-            for (int i = 4; i > 0 ; i--){
-                if (cards.get(i).getRank().ordinal() - cards.get(i-1).getRank().ordinal() != 1){
-                    //however, for Ace-High, a recursive should be considered
-                    if (cards.get(4).getRank() == Card.Rank.KING){
-                        //compare the smallest to the end of one rank round
-                        return cards.get(0).getRank() == Card.Rank.ACE;
-                    }
-                    //otherwise, this can't be a straight
-                    else {return false;}
-                }
-            }
-            return true;
+    private HandType classifyByRank() {
+        Map<Card.Rank, Long> frequencies = cards.stream()
+                .collect(Collectors.groupingBy(Card::getRank, Collectors.counting()));
+
+        long maxCount = frequencies.values().stream().mapToLong(Long::longValue).max().orElse(0);
+        long pairCount = countMatchingFrequencies(frequencies, count -> count == 2L);
+
+        if (maxCount == 4) {
+            return HandType.FOUR_OF_A_KIND;
         }
-        else {return false;}
+        if (maxCount == 3 && pairCount == 1) {
+            return HandType.FULL_HOUSE;
+        }
+        if (maxCount == 3) {
+            return HandType.THREE_OF_A_KIND;
+        }
+        if (pairCount == 2) {
+            return HandType.TWO_PAIRS;
+        }
+        if (pairCount == 1) {
+            return HandType.PAIR;
+        }
+        return HandType.HIGH_CARD;
+    }
+
+    private long countMatchingFrequencies(
+            Map<Card.Rank, Long> frequencies,
+            Predicate<Long> matcher
+    ) {
+        return frequencies.values().stream().filter(matcher).count();
+    }
+
+    private boolean isConsecutive(List<Integer> values) {
+        for (int i = 1; i < values.size(); ++i) {
+            if (values.get(i) - values.get(i - 1) != 1) {
+                return false;
+            }
+        }
+        return true;
     }
 }

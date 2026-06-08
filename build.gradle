@@ -4,12 +4,19 @@ plugins {
   id 'java'
   id 'checkstyle'
   id 'application'
+  id 'jacoco'
 }
 
 // Library dependencies
 
 repositories {
   mavenCentral()
+}
+
+java {
+  toolchain {
+    languageVersion = JavaLanguageVersion.of(17)
+  }
 }
 
 dependencies {
@@ -27,9 +34,24 @@ dependencies {
 
 test {
   useJUnitPlatform()
+  finalizedBy jacocoTestReport
 
   testLogging {
     events 'PASSED', 'FAILED', 'SKIPPED'
+    exceptionFormat 'full'
+  }
+}
+
+jacoco {
+  toolVersion = '0.8.13'
+}
+
+jacocoTestReport {
+  dependsOn test
+
+  reports {
+    xml.required = true
+    html.required = true
   }
 }
 

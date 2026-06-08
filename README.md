@@ -1,128 +1,106 @@
-# Five-Card Draw Poker (Java)
+# Five-Card Draw Poker in Java
 
-Java implementation of core five-card draw poker modeling and hand statistics.
+A clean Java implementation of five-card draw poker mechanics, hand analysis, and Monte Carlo statistics.
 
-This repository is prepared for open-source portfolio use: personal/school-identifying artifacts were removed, project docs were rewritten, and build/test workflow is documented below.
+This project is maintained as an open-source portfolio piece focused on:
 
-## English
+- Object-oriented design
+- Domain modeling clarity
+- Automated quality checks
+- Reproducible build and test pipelines
 
-### Features
+## How The Game Works
 
-- Standard 52-card deck model
-- Poker hand model with hand-type detection (pair, two pairs, three/four of a kind, full house, flush, straight)
-- Probability simulation app (`PokerStats`) that runs multiple trials and writes logs
-- Unit tests with JUnit 5
+In five-card draw, each player is dealt five cards from a standard 52-card deck.
 
-### Project Structure
+In this project, we model the core first phase: dealing and evaluating the initial hand.
+The evaluator detects these scoring hands:
 
-- `src/main/java/comp1721/cwk2`: core source code
-- `src/test/java/comp1721/cwk2`: test cases
-- `build.gradle`: Gradle build and run tasks
+- Pair
+- Two Pairs
+- Three of a Kind
+- Straight (including A-2-3-4-5 and T-J-Q-K-A)
+- Flush
+- Full House
+- Four of a Kind
 
-### Requirements
+`PokerStats` repeatedly deals hands and estimates empirical probabilities for each category.
 
-- JDK 11+ (recommended: JDK 17)
-- No manual Gradle install needed (wrapper included)
+## Tech Stack
+
+- Java 17 (toolchain)
+- Gradle Wrapper
+- JUnit 5 + Hamcrest
+- Checkstyle
+- JaCoCo coverage reports
+- GitHub Actions CI
+
+## Quick Start
 
 ### Build and Test
 
 Windows:
 
-```powershell
-.\gradlew.bat clean test
-```
+	.\gradlew.bat clean test
 
 macOS/Linux:
 
-```bash
-./gradlew clean test
-```
+	./gradlew clean test
 
 ### Run Simulation
 
 Windows:
 
-```powershell
-.\gradlew.bat run
-```
+	.\gradlew.bat run
 
 macOS/Linux:
 
-```bash
-./gradlew run
-```
+	./gradlew run
 
-Default run writes simulation logs to `build/log.txt`.
+Default runtime arguments produce a log at build/log.txt.
 
-## 中文
+### Custom Simulation Run
 
-### 项目简介
+The main class accepts:
 
-这是一个基于 Java 的五张抽牌扑克练习项目，包含牌组与手牌建模、牌型判断以及概率模拟程序。
+1. Output log filename
+2. Optional number of trials
 
-### 主要功能
+Example:
 
-- 52 张标准扑克牌模型
-- 手牌牌型识别：一对、两对、三条、四条、葫芦、同花、顺子
-- 使用 `PokerStats` 进行多轮模拟并输出日志
-- 基于 JUnit 5 的单元测试
+	.\gradlew.bat run --args="build/log.txt 10000"
 
-### 运行方式
+## Project Layout
 
-Windows:
+- src/main/java/comp1721/cwk2: game model and simulation logic
+- src/test/java/comp1721/cwk2: unit tests
+- config/checkstyle: style rules
+- .github/workflows: CI workflows
 
-```powershell
-.\gradlew.bat clean test
-.\gradlew.bat run
-```
+## Quality Gates
 
-macOS/Linux:
+- Unit tests run on every push and pull request
+- Checkstyle runs in CI
+- JaCoCo coverage report is generated during test phase
 
-```bash
-./gradlew clean test
-./gradlew run
-```
+## Why This Project
 
-### 说明
+This repository demonstrates practical Java skills beyond syntax:
 
-- 首次执行 Gradle Wrapper 可能会下载依赖，耗时较长。
-- 日志默认生成在 `build/log.txt`。
+- Designing cohesive classes with explicit responsibilities
+- Implementing rule-based evaluation logic cleanly
+- Writing deterministic, readable tests
+- Shipping a project with open-source hygiene and CI automation
 
-## 日本語
+## Contributing
 
-### 概要
+Contributions are welcome. See CONTRIBUTING.md.
 
-このプロジェクトは、Java で実装した 5 カードドローポーカーの基礎モデルです。デッキ管理、役判定、統計シミュレーションを含みます。
+## Security
 
-### 主な機能
-
-- 52 枚デッキの管理
-- 役判定（ワンペア、ツーペア、スリーカード、フォーカード、フルハウス、フラッシュ、ストレート）
-- `PokerStats` による反復シミュレーションとログ出力
-- JUnit 5 によるテスト
-
-### 実行方法
-
-Windows:
-
-```powershell
-.\gradlew.bat clean test
-.\gradlew.bat run
-```
-
-macOS/Linux:
-
-```bash
-./gradlew clean test
-./gradlew run
-```
-
-### 備考
-
-- 初回の Gradle 実行時は依存関係の取得で時間がかかる場合があります。
-- ログは `build/log.txt` に出力されます。
+If you find a vulnerability, see SECURITY.md.
 
 ## License
 
-See `LICENSE`.
+Released under the MIT License. See LICENSE.
 

@@ -35,6 +35,9 @@ public class PokerStats {
 
   public PokerStats(String filename, int trials) {
     logFilename = filename;
+    if (trials <= 0) {
+      throw new IllegalArgumentException("Number of trials must be positive.");
+    }
     numTrials = trials;
   }
 
@@ -122,16 +125,23 @@ public class PokerStats {
 
     PokerStats stats = null;
 
-    if (args.length == 1) {
-      stats = new PokerStats(args[0]);
-    }
-    else if (args.length == 2) {
-      int trials = Integer.parseInt(args[1]);
-      stats = new PokerStats(args[0], trials);
-    }
-    else {
+    if (args.length < 1 || args.length > 2) {
       System.err.println("Error: invalid command line arguments");
       System.err.println("Filename required, optionally followed by number of trials");
+      System.exit(1);
+    }
+
+    try {
+      if (args.length == 1) {
+        stats = new PokerStats(args[0]);
+      }
+      else {
+        int trials = Integer.parseInt(args[1]);
+        stats = new PokerStats(args[0], trials);
+      }
+    }
+    catch (IllegalArgumentException error) {
+      System.err.printf("Error: %s\n", error.getMessage());
       System.exit(1);
     }
 
