@@ -18,6 +18,8 @@ All notable changes to this project are documented in this file.
 - Theoretical probability baseline utility for all hand ranks
 - Repeated-run experiment runner for stability summary generation
 - Release workflow for publishing analytics artifacts on version tags
+- GitHub issue templates and pull request template for public collaboration
+- Release checklist for version tagging and artifact verification
 
 ### Changed
 
@@ -40,3 +42,4 @@ All notable changes to this project are documented in this file.
 - Added parameterized Gradle task inputs for configurable simulations/experiments
 - Added README badges for CI/release/license/runtime visibility
 - Added report-level suggested next-run commands based on mean absolute error
+- Improved README and project explanation with roadmap and release-readiness guidance

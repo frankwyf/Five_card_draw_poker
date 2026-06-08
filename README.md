@@ -172,11 +172,19 @@ The added challenge mode demonstrates product thinking: same domain model, diffe
 
 Contributions are welcome. See CONTRIBUTING.md.
 
+For release preparation steps, see RELEASE_CHECKLIST.md.
+
 ## Portfolio Notes
 
 For DA/AI-focused interview framing and extension ideas, see PORTFOLIO_NOTES.md.
 
 For a public project explanation (non-personal), see PROJECT_EXPLANATION.md.
+
+## Roadmap
+
+- Add notebook-ready downstream examples using exported CSV artifacts
+- Compare empirical probabilities against closed-form theory across multiple run sizes
+- Extend the engine to support additional poker variants while preserving the current core model
 
 ## Security
 
