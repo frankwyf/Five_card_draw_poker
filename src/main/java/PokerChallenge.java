@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Scanner;
 
@@ -70,7 +71,7 @@ public class PokerChallenge {
       System.out.print("Enter positions to replace (e.g. 1 3 5), or press Enter to keep all: ");
       String line = scanner.nextLine().trim();
       if (line.isEmpty()) {
-        return List.of();
+        return Collections.emptyList();
       }
 
       try {

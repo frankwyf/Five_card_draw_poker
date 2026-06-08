@@ -14,13 +14,12 @@ repositories {
 }
 
 java {
-  toolchain {
-    languageVersion = JavaLanguageVersion.of(17)
-  }
+  sourceCompatibility = JavaVersion.VERSION_1_8
+  targetCompatibility = JavaVersion.VERSION_1_8
 }
 
 dependencies {
-  testImplementation platform('org.junit:junit-bom:5.12.2')
+  testImplementation platform('org.junit:junit-bom:5.10.2')
   testImplementation (
     'org.junit.jupiter:junit-jupiter',
     'org.hamcrest:hamcrest:2.2'
@@ -82,6 +81,14 @@ tasks.register('playChallenge', JavaExec) {
   description = 'Runs interactive five-card draw challenge mode.'
   classpath = sourceSets.main.runtimeClasspath
   mainClass = 'PokerChallenge'
+}
+
+tasks.register('renderReport', JavaExec) {
+  group = 'application'
+  description = 'Generates an HTML report from CSV simulation output.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'PokerReport'
+  args('build/stats.csv', 'build/stats-report.html')
 }
 
 // Generation of project archive

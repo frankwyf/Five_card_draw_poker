@@ -1,4 +1,4 @@
-﻿import java.util.LinkedList;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -66,7 +66,7 @@ public class PokerHand extends CardCollection {
      */
     public PokerHand(String cardCodes) {
         this();
-        if (cardCodes == null || cardCodes.isBlank()) {
+        if (cardCodes == null || cardCodes.trim().isEmpty()) {
             return;
         }
 

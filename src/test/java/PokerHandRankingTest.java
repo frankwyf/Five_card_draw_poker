@@ -1,7 +1,7 @@
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import java.util.List;
+import java.util.Arrays;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
@@ -34,7 +34,7 @@ public class PokerHandRankingTest {
       hand.add(deck.deal());
     }
 
-    int replaced = hand.replaceCards(deck, List.of(1, 3));
+    int replaced = hand.replaceCards(deck, Arrays.asList(1, 3));
 
     assertThat(replaced, is(2));
     assertThat(hand.size(), is(5));
@@ -46,7 +46,7 @@ public class PokerHandRankingTest {
     Deck deck = new Deck();
     PokerHand hand = new PokerHand("AC 2C 3C 4C 5C");
 
-    assertThrows(CardException.class, () -> hand.replaceCards(deck, List.of(0)));
-    assertThrows(CardException.class, () -> hand.replaceCards(deck, List.of(6)));
+    assertThrows(CardException.class, () -> hand.replaceCards(deck, Arrays.asList(0)));
+    assertThrows(CardException.class, () -> hand.replaceCards(deck, Arrays.asList(6)));
   }
 }

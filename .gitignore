@@ -5,6 +5,7 @@ build/
 
 # IDE settings
 .idea/
+.vscode/
 *.iml
 
 # Local logs and generated data

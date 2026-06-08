@@ -13,6 +13,9 @@ All notable changes to this project are documented in this file.
 - Interactive challenge mode via PokerChallenge
 - New ranking tests for royal flush/straight flush and draw-phase replacement
 - Portfolio notes for DA/AI-oriented interview positioning
+- HTML report generator from simulation CSV output
+- 60-second interview demo script
+- Theoretical probability baseline utility for all hand ranks
 
 ### Changed
 
@@ -26,3 +29,6 @@ All notable changes to this project are documented in this file.
 - Enhanced README messaging for DA/AI job portfolio positioning
 - Extended hand ranking API with straight flush and royal flush support
 - Refactored PokerStats to output all hand-rank probabilities and optional CSV summary
+- Extended PokerStats output to include empirical vs theoretical error comparison
+- Updated build and code for Java 8+ runtime compatibility
+- Updated CI to validate across JDK 8, 11, and 17

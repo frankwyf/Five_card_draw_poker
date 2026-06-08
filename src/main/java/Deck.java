@@ -1,4 +1,4 @@
-﻿import java.util.Collections;
+import java.util.Collections;
 
 /**
  * Representation of a standard 52-card deck.

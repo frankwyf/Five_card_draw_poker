@@ -14,6 +14,8 @@ This project is maintained as an open-source portfolio piece focused on:
 - Interactive challenge mode with one-draw decisions across multiple rounds
 - Full hand ranking spectrum (High Card to Royal Flush)
 - Simulation output exportable to CSV for downstream DA/AI analysis
+- Empirical vs theoretical probability comparison with absolute error metrics
+- HTML report generation for quick visual storytelling
 
 ## DA/AI Career Relevance
 
@@ -43,7 +45,7 @@ The evaluator detects these scoring hands:
 
 ## Tech Stack
 
-- Java 17 (toolchain)
+- Java 8+ (verified in CI on JDK 8, 11, and 17)
 - Gradle Wrapper
 - JUnit 5 + Hamcrest
 - Checkstyle
@@ -79,6 +81,12 @@ To also export summary metrics as CSV:
 	.\gradlew.bat run --args="build/log.txt 10000 build/stats.csv"
 
 The CSV can be loaded into Python, R, or BI tools for further analysis.
+
+To generate an HTML report from CSV:
+
+	.\gradlew.bat renderReport
+
+Default report path: build/stats-report.html
 
 ### Play Interactive Challenge Mode
 
@@ -134,6 +142,8 @@ Contributions are welcome. See CONTRIBUTING.md.
 ## Portfolio Notes
 
 For DA/AI-focused interview framing and extension ideas, see PORTFOLIO_NOTES.md.
+
+For a concise interview walkthrough, see DEMO_SCRIPT_60S.md.
 
 ## Security
 

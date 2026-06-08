@@ -1,4 +1,4 @@
-﻿import java.io.File;
+import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintWriter;
 import java.util.EnumMap;
@@ -75,20 +75,32 @@ public class PokerStats {
   public void showResults() {
     int hands = HANDS_PER_TRIAL * numTrials;
     out.printf("\n%,d hands dealt\n\n", hands);
+    out.println("Rank              Empirical%  Theory%     AbsError%   Count");
 
     for (PokerHand.HandRank rank : PokerHand.HandRank.values()) {
       int count = rankCounts.get(rank);
-      out.printf("P(%-15s) = %8.4f%% (%7d)\n", rank.getLabel(), 100.0 * count / hands, count);
+      double empirical = 100.0 * count / hands;
+      double theory = PokerTheory.theoreticalProbabilityPercent(rank);
+      double absError = Math.abs(empirical - theory);
+      out.printf("%-17s %10.4f %10.4f %11.4f %7d\n",
+          rank.getLabel(), empirical, theory, absError, count);
     }
   }
 
   public void writeCsv(String filename) throws FileNotFoundException {
     int hands = HANDS_PER_TRIAL * numTrials;
     try (PrintWriter writer = new PrintWriter(new File(filename))) {
-      writer.println("hand_rank,count,probability_percent");
+      writer.println(
+        "hand_rank,count,empirical_probability_percent,"
+          + "theoretical_probability_percent,absolute_error_percent"
+      );
       for (PokerHand.HandRank rank : PokerHand.HandRank.values()) {
         int count = rankCounts.get(rank);
-        writer.printf("%s,%d,%.6f\n", rank.name(), count, 100.0 * count / hands);
+        double empirical = 100.0 * count / hands;
+        double theory = PokerTheory.theoreticalProbabilityPercent(rank);
+        double absError = Math.abs(empirical - theory);
+        writer.printf("%s,%d,%.6f,%.6f,%.6f\n",
+            rank.name(), count, empirical, theory, absError);
       }
     }
   }

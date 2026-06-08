@@ -1,4 +1,4 @@
-﻿// Extended correctness tests for poker model
+// Extended correctness tests for poker model
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;

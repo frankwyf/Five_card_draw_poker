@@ -8,6 +8,8 @@
 - Edge-case rigor: explicit handling for straights with low/high ace and duplicate-card protection
 - Product execution: adding an interactive mode without breaking core model boundaries
 - Data interoperability: CSV-ready simulation outputs for analytics workflows
+- Quantitative validation: empirical metrics compared against theoretical probabilities
+- Communication clarity: auto-generated HTML report for visual delivery
 
 ## Suggested Interview Talking Points
 

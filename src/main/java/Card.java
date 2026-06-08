@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Representation of a playing card.
  *
  *

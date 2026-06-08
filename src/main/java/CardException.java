@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Class representing exceptions relating to card games.
  *
  *
