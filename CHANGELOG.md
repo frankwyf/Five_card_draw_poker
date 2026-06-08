@@ -16,6 +16,7 @@ All notable changes to this project are documented in this file.
 - HTML report generator from simulation CSV output
 - Public project explanation document for open-source readers
 - Theoretical probability baseline utility for all hand ranks
+- Repeated-run experiment runner for stability summary generation
 
 ### Changed
 
@@ -34,3 +35,4 @@ All notable changes to this project are documented in this file.
 - Updated CI to validate across JDK 8, 11, and 17
 - Added one-click simulation-and-report Gradle task
 - Upgraded HTML report with curve comparison and error heat styling
+- Added automatic report insights section for top-error rank interpretation

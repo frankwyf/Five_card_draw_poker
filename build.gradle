@@ -109,6 +109,14 @@ tasks.register('simulateAndRenderReport') {
   dependsOn tasks.named('renderReport')
 }
 
+tasks.register('runStabilityExperiment', JavaExec) {
+  group = 'application'
+  description = 'Runs repeated simulations and outputs stability summary CSV.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'PokerExperiment'
+  args('10', '5000', 'build/experiment-summary.csv')
+}
+
 // Generation of project archive
 
 task submission(type: Zip) {

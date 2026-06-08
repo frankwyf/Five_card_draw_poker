@@ -92,6 +92,12 @@ One-click simulation + report pipeline:
 
 	.\gradlew.bat simulateAndRenderReport
 
+Repeated-run stability experiment (outputs aggregate error statistics):
+
+	.\gradlew.bat runStabilityExperiment
+
+Default experiment summary path: build/experiment-summary.csv
+
 ### Play Interactive Challenge Mode
 
 Windows:

@@ -2,9 +2,11 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.util.Locale;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Renders a lightweight HTML report from PokerStats CSV output.
@@ -143,6 +145,7 @@ public class PokerReport {
           "    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }"
       );
       writer.println("    .dot.e { background: #0f766e; } .dot.t { background: #e11d48; }");
+      writer.println("    ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); }");
       writer.println("  </style>");
       writer.println("</head>");
       writer.println("<body>");
@@ -199,6 +202,25 @@ public class PokerReport {
       writer.println("        <span><span class=\"dot e\"></span> Empirical</span>");
       writer.println("        <span><span class=\"dot t\"></span> Theoretical</span>");
       writer.println("      </div>");
+      writer.println("    </div>");
+      writer.println("    <div class=\"card\">");
+      writer.println("      <h2>Auto Insights</h2>");
+      writer.printf(
+          "      <p>Mean absolute error across ranks: <strong>%.4f%%</strong></p>%n",
+          meanError(rows)
+      );
+      writer.println("      <ul>");
+      for (Row row : topErrorRows(rows, 3)) {
+        writer.printf(
+            Locale.US,
+            "        <li>%s shows %.4f%% absolute error (empirical %.4f%% vs theory %.4f%%).</li>%n",
+            prettyRank(row.rank),
+            row.error,
+            row.empirical,
+            row.theory
+        );
+      }
+      writer.println("      </ul>");
       writer.println("    </div>");
       writer.println("    <div class=\"card\">");
       writer.println("      <h2>Detailed Comparison</h2>");
@@ -262,6 +284,29 @@ public class PokerReport {
     int green = (int) Math.round(255 - 105 * ratio);
     int blue = (int) Math.round(255 - 140 * ratio);
     return String.format("rgb(%d,%d,%d)", red, green, blue);
+  }
+
+  private static double meanError(List<Row> rows) {
+    if (rows.isEmpty()) {
+      return 0.0;
+    }
+    double sum = 0.0;
+    for (Row row : rows) {
+      sum += row.error;
+    }
+    return sum / rows.size();
+  }
+
+  private static List<Row> topErrorRows(List<Row> rows, int limit) {
+    List<Row> sorted = new ArrayList<Row>(rows);
+    Collections.sort(sorted, new Comparator<Row>() {
+      @Override
+      public int compare(Row left, Row right) {
+        return Double.compare(right.error, left.error);
+      }
+    });
+    int size = Math.min(limit, sorted.size());
+    return sorted.subList(0, size);
   }
 
   private static String prettyRank(String rank) {

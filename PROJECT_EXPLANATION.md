@@ -11,6 +11,7 @@ It intentionally combines domain modeling, statistical simulation, and deliverab
 - Runs Monte Carlo simulations for empirical hand probabilities
 - Compares empirical outcomes against theoretical combinatorics baselines
 - Exports machine-readable CSV and human-readable HTML report artifacts
+- Runs repeated experiments to quantify estimation stability
 
 ## Engineering Decisions
 
@@ -27,6 +28,7 @@ The report includes:
 - Distribution bars: empirical probability by hand rank
 - Curve chart: empirical vs theoretical trend across ranks
 - Heat-tinted comparison table: larger absolute error is highlighted more strongly
+- Auto insights: top error ranks and mean absolute error summary
 
 Absolute error is computed as:
 
@@ -45,6 +47,13 @@ $$
 
    - CSV: `build/stats.csv`
    - HTML report: `build/stats-report.html`
+
+3. For stability analysis across multiple runs:
+
+   - Windows: `.\\gradlew.bat runStabilityExperiment`
+   - macOS/Linux: `./gradlew runStabilityExperiment`
+
+   Output: `build/experiment-summary.csv`
 
 ## Suggested Future Extensions
 
