@@ -88,6 +88,10 @@ To generate an HTML report from CSV:
 
 Default report path: build/stats-report.html
 
+One-click simulation + report pipeline:
+
+	.\gradlew.bat simulateAndRenderReport
+
 ### Play Interactive Challenge Mode
 
 Windows:
@@ -143,7 +147,7 @@ Contributions are welcome. See CONTRIBUTING.md.
 
 For DA/AI-focused interview framing and extension ideas, see PORTFOLIO_NOTES.md.
 
-For a concise interview walkthrough, see DEMO_SCRIPT_60S.md.
+For a public project explanation (non-personal), see PROJECT_EXPLANATION.md.
 
 ## Security
 

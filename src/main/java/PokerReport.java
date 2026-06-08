@@ -2,6 +2,7 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.util.Locale;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -9,6 +10,10 @@ import java.util.List;
  * Renders a lightweight HTML report from PokerStats CSV output.
  */
 public class PokerReport {
+
+  private static final int CHART_WIDTH = 920;
+  private static final int CHART_HEIGHT = 280;
+  private static final int CHART_PADDING = 40;
 
   private static class Row {
     String rank;
@@ -64,12 +69,27 @@ public class PokerReport {
 
   private static void writeHtml(List<Row> rows, String outputFile) throws IOException {
     double maxEmpirical = 0.0;
+    double maxTheory = 0.0;
+    double maxError = 0.0;
+
     for (Row row : rows) {
       maxEmpirical = Math.max(maxEmpirical, row.empirical);
+      maxTheory = Math.max(maxTheory, row.theory);
+      maxError = Math.max(maxError, row.error);
     }
     if (maxEmpirical <= 0.0) {
       maxEmpirical = 1.0;
     }
+    if (maxTheory <= 0.0) {
+      maxTheory = 1.0;
+    }
+    if (maxError <= 0.0) {
+      maxError = 1.0;
+    }
+
+    double maxCurveY = Math.max(maxEmpirical, maxTheory);
+    String empiricalCurve = buildCurvePoints(rows, maxCurveY, true);
+    String theoryCurve = buildCurvePoints(rows, maxCurveY, false);
 
     try (PrintWriter writer = new PrintWriter(outputFile)) {
       writer.println("<!doctype html>");
@@ -116,6 +136,13 @@ public class PokerReport {
         "    .bar { height: 20px;"
           + " background: linear-gradient(90deg, #0ea5a3, var(--bar)); }"
       );
+      writer.println(
+          "    .legend { display: flex; gap: 18px; margin-top: 12px; color: var(--muted); }"
+      );
+      writer.println(
+          "    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }"
+      );
+      writer.println("    .dot.e { background: #0f766e; } .dot.t { background: #e11d48; }");
       writer.println("  </style>");
       writer.println("</head>");
       writer.println("<body>");
@@ -139,18 +166,54 @@ public class PokerReport {
       }
       writer.println("    </div>");
       writer.println("    <div class=\"card\">");
+      writer.println("      <h2>Empirical vs Theoretical Curve</h2>");
+      writer.printf(
+          "      <svg viewBox=\"0 0 %d %d\" width=\"100%%\" role=\"img\">%n",
+          CHART_WIDTH,
+          CHART_HEIGHT
+      );
+      writer.printf(
+          "        <line x1=\"%d\" y1=\"%d\" x2=\"%d\" y2=\"%d\" stroke=\"#bfd0ea\"/>%n",
+          CHART_PADDING,
+          CHART_HEIGHT - CHART_PADDING,
+          CHART_WIDTH - CHART_PADDING,
+          CHART_HEIGHT - CHART_PADDING
+      );
+      writer.printf(
+          "        <line x1=\"%d\" y1=\"%d\" x2=\"%d\" y2=\"%d\" stroke=\"#bfd0ea\"/>%n",
+          CHART_PADDING,
+          CHART_PADDING,
+          CHART_PADDING,
+          CHART_HEIGHT - CHART_PADDING
+      );
+      writer.printf(
+          "        <polyline fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3\" points=\"%s\"/>%n",
+          empiricalCurve
+      );
+      writer.printf(
+          "        <polyline fill=\"none\" stroke=\"#e11d48\" stroke-width=\"3\" points=\"%s\"/>%n",
+          theoryCurve
+      );
+      writer.println("      </svg>");
+      writer.println("      <div class=\"legend\">");
+      writer.println("        <span><span class=\"dot e\"></span> Empirical</span>");
+      writer.println("        <span><span class=\"dot t\"></span> Theoretical</span>");
+      writer.println("      </div>");
+      writer.println("    </div>");
+      writer.println("    <div class=\"card\">");
       writer.println("      <h2>Detailed Comparison</h2>");
       writer.println("      <table>");
-        writer.println(
+      writer.println(
           "        <thead><tr><th>Rank</th><th>Count</th><th>Empirical %</th>"
             + "<th>Theory %</th><th>Abs Error %</th></tr></thead>"
-        );
+      );
       writer.println("        <tbody>");
       for (Row row : rows) {
+        String heat = heatColor(row.error, maxError);
         writer.printf(
-          "          <tr><td>%s</td><td>%d</td><td>%.6f</td>"
+          "          <tr style=\"background:%s\"><td>%s</td><td>%d</td><td>%.6f</td>"
             + "<td>%.6f</td><td>%.6f</td></tr>%n",
-            prettyRank(row.rank), row.count, row.empirical, row.theory, row.error);
+            heat, prettyRank(row.rank), row.count, row.empirical, row.theory, row.error);
       }
       writer.println("        </tbody>");
       writer.println("      </table>");
@@ -161,8 +224,56 @@ public class PokerReport {
     }
   }
 
+  private static String buildCurvePoints(
+      List<Row> rows,
+      double maxY,
+      boolean empirical
+  ) {
+    if (rows.isEmpty()) {
+      return "";
+    }
+
+    StringBuilder points = new StringBuilder();
+    int plotWidth = CHART_WIDTH - 2 * CHART_PADDING;
+    int plotHeight = CHART_HEIGHT - 2 * CHART_PADDING;
+
+    for (int i = 0; i < rows.size(); ++i) {
+      Row row = rows.get(i);
+      double x;
+      if (rows.size() == 1) {
+        x = CHART_PADDING + plotWidth / 2.0;
+      }
+      else {
+        x = CHART_PADDING + (plotWidth * i) / (double) (rows.size() - 1);
+      }
+      double value = empirical ? row.empirical : row.theory;
+      double y = CHART_HEIGHT - CHART_PADDING - (plotHeight * value / maxY);
+      if (i > 0) {
+        points.append(' ');
+      }
+      points.append(String.format(Locale.US, "%.2f,%.2f", x, y));
+    }
+    return points.toString();
+  }
+
+  private static String heatColor(double error, double maxError) {
+    double ratio = Math.min(1.0, error / maxError);
+    int red = 255;
+    int green = (int) Math.round(255 - 105 * ratio);
+    int blue = (int) Math.round(255 - 140 * ratio);
+    return String.format("rgb(%d,%d,%d)", red, green, blue);
+  }
+
   private static String prettyRank(String rank) {
-    return rank.toLowerCase().replace('_', ' ')
-        .replace("a kind", "a kind");
+    String[] words = rank.toLowerCase().split("_");
+    StringBuilder title = new StringBuilder();
+    for (String word : words) {
+      if (title.length() > 0) {
+        title.append(' ');
+      }
+      title.append(word.substring(0, 1).toUpperCase());
+      title.append(word.substring(1));
+    }
+    return title.toString();
   }
 }

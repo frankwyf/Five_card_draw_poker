@@ -91,6 +91,24 @@ tasks.register('renderReport', JavaExec) {
   args('build/stats.csv', 'build/stats-report.html')
 }
 
+tasks.register('simulateForReport', JavaExec) {
+  group = 'application'
+  description = 'Runs simulation and exports CSV for report generation.'
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = 'PokerStats'
+  args('build/log.txt', '10000', 'build/stats.csv')
+}
+
+tasks.named('renderReport') {
+  dependsOn tasks.named('simulateForReport')
+}
+
+tasks.register('simulateAndRenderReport') {
+  group = 'application'
+  description = 'One-click task: run simulation and generate HTML report.'
+  dependsOn tasks.named('renderReport')
+}
+
 // Generation of project archive
 
 task submission(type: Zip) {

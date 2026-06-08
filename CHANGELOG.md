@@ -14,7 +14,7 @@ All notable changes to this project are documented in this file.
 - New ranking tests for royal flush/straight flush and draw-phase replacement
 - Portfolio notes for DA/AI-oriented interview positioning
 - HTML report generator from simulation CSV output
-- 60-second interview demo script
+- Public project explanation document for open-source readers
 - Theoretical probability baseline utility for all hand ranks
 
 ### Changed
@@ -32,3 +32,5 @@ All notable changes to this project are documented in this file.
 - Extended PokerStats output to include empirical vs theoretical error comparison
 - Updated build and code for Java 8+ runtime compatibility
 - Updated CI to validate across JDK 8, 11, and 17
+- Added one-click simulation-and-report Gradle task
+- Upgraded HTML report with curve comparison and error heat styling
