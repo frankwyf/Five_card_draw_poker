@@ -1,0 +1,18 @@
+# Build outputs
+build/
+.gradle/
+.gradle-user-home/
+
+# IDE settings
+.idea/
+*.iml
+
+# Local logs and generated data
+*.log
+
+# Archives and temporary exports
+*.zip
+
+# OS files
+.DS_Store
+Thumbs.db

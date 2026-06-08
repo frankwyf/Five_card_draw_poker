@@ -1,0 +1,74 @@
+// Build script for five-card draw poker project
+
+plugins {
+  id 'java'
+  id 'checkstyle'
+  id 'application'
+}
+
+// Library dependencies
+
+repositories {
+  mavenCentral()
+}
+
+dependencies {
+  testImplementation platform('org.junit:junit-bom:5.12.2')
+  testImplementation (
+    'org.junit.jupiter:junit-jupiter',
+    'org.hamcrest:hamcrest:2.2'
+  )
+  testRuntimeOnly (
+    'org.junit.platform:junit-platform-launcher'
+  )
+}
+
+// Unit testing
+
+test {
+  useJUnitPlatform()
+
+  testLogging {
+    events 'PASSED', 'FAILED', 'SKIPPED'
+  }
+}
+
+// Style checking
+
+checkstyle {
+  showViolations false
+}
+
+task style {
+  group 'verification'
+  description 'Runs checkstyle on code of this project.'
+  dependsOn checkstyleMain
+}
+
+// Running the application
+
+application {
+  mainClass = 'comp1721.cwk2.PokerStats'
+  run {
+    description 'Runs PokerStats program.'
+    args ('build/log.txt', '5000')
+  }
+}
+
+// Generation of Zip file for submission
+
+task submission(type: Zip) {
+  group 'Distribution'
+  description 'Generates a project archive.'
+
+  archiveFileName = 'cwk2.zip'
+  destinationDirectory = project.rootDir
+
+  from("$project.rootDir") {
+    exclude 'cwk2.zip', 'cwk2-files.zip', '.idea', '.gradle', 'build'
+  }
+
+  doLast {
+    logger.warn("cwk2.zip generated.")
+  }
+}
