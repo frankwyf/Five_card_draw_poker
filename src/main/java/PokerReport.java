@@ -23,6 +23,7 @@ public class PokerReport {
     double empirical;
     double theory;
     double error;
+    double ci95;
   }
 
   public static void main(String[] args) {
@@ -63,6 +64,7 @@ public class PokerReport {
         row.empirical = Double.parseDouble(parts[2]);
         row.theory = Double.parseDouble(parts[3]);
         row.error = Double.parseDouble(parts[4]);
+        row.ci95 = parts.length >= 6 ? Double.parseDouble(parts[5]) : 0.0;
         rows.add(row);
       }
     }
@@ -145,6 +147,7 @@ public class PokerReport {
           "    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }"
       );
       writer.println("    .dot.e { background: #0f766e; } .dot.t { background: #e11d48; }");
+        writer.println("    .dot.c { background: #7c3aed; }");
       writer.println("    ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); }");
       writer.println("  </style>");
       writer.println("</head>");
@@ -197,10 +200,28 @@ public class PokerReport {
           "        <polyline fill=\"none\" stroke=\"#e11d48\" stroke-width=\"3\" points=\"%s\"/>%n",
           theoryCurve
       );
+          for (int i = 0; i < rows.size(); ++i) {
+          Row row = rows.get(i);
+          double x = xPosition(rows.size(), i);
+          double lowY = yPosition(maxCurveY, Math.max(0.0, row.empirical - row.ci95));
+          double highY = yPosition(maxCurveY, row.empirical + row.ci95);
+          double empiricalY = yPosition(maxCurveY, row.empirical);
+          writer.printf(
+            Locale.US,
+            "        <line x1=\"%.2f\" y1=\"%.2f\" x2=\"%.2f\" y2=\"%.2f\" stroke=\"#7c3aed\" stroke-width=\"2\" opacity=\"0.55\"/>%n",
+            x, lowY, x, highY
+          );
+          writer.printf(
+            Locale.US,
+            "        <circle cx=\"%.2f\" cy=\"%.2f\" r=\"4\" fill=\"#0f766e\"/>%n",
+            x, empiricalY
+          );
+          }
       writer.println("      </svg>");
       writer.println("      <div class=\"legend\">");
       writer.println("        <span><span class=\"dot e\"></span> Empirical</span>");
       writer.println("        <span><span class=\"dot t\"></span> Theoretical</span>");
+          writer.println("        <span><span class=\"dot c\"></span> 95% confidence interval</span>");
       writer.println("      </div>");
       writer.println("    </div>");
       writer.println("    <div class=\"card\">");
@@ -237,15 +258,15 @@ public class PokerReport {
       writer.println("      <table>");
       writer.println(
           "        <thead><tr><th>Rank</th><th>Count</th><th>Empirical %</th>"
-            + "<th>Theory %</th><th>Abs Error %</th></tr></thead>"
+            + "<th>Theory %</th><th>Abs Error %</th><th>CI95 %</th></tr></thead>"
       );
       writer.println("        <tbody>");
       for (Row row : rows) {
         String heat = heatColor(row.error, maxError);
         writer.printf(
           "          <tr style=\"background:%s\"><td>%s</td><td>%d</td><td>%.6f</td>"
-            + "<td>%.6f</td><td>%.6f</td></tr>%n",
-            heat, prettyRank(row.rank), row.count, row.empirical, row.theory, row.error);
+            + "<td>%.6f</td><td>%.6f</td><td>%.6f</td></tr>%n",
+            heat, prettyRank(row.rank), row.count, row.empirical, row.theory, row.error, row.ci95);
       }
       writer.println("        </tbody>");
       writer.println("      </table>");
@@ -286,6 +307,20 @@ public class PokerReport {
       points.append(String.format(Locale.US, "%.2f,%.2f", x, y));
     }
     return points.toString();
+  }
+
+  private static double xPosition(int rowCount, int index) {
+    int plotWidth = CHART_WIDTH - 2 * CHART_PADDING;
+    if (rowCount <= 1) {
+      return CHART_PADDING + plotWidth / 2.0;
+    }
+    return CHART_PADDING + (plotWidth * index) / (double) (rowCount - 1);
+  }
+
+  private static double yPosition(double maxY, double value) {
+    int plotHeight = CHART_HEIGHT - 2 * CHART_PADDING;
+    double bounded = Math.max(0.0, Math.min(maxY, value));
+    return CHART_HEIGHT - CHART_PADDING - (plotHeight * bounded / maxY);
   }
 
   private static String heatColor(double error, double maxError) {

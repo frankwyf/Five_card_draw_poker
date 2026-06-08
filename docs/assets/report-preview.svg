@@ -1,0 +1,66 @@
+<svg width="1200" height="760" viewBox="0 0 1200 760" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="760" fill="#F4F7FB"/>
+  <rect x="36" y="32" width="1128" height="88" rx="20" fill="#FFFFFF"/>
+  <text x="68" y="74" fill="#142033" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700">Poker Simulation Report</text>
+  <text x="68" y="104" fill="#52627A" font-family="Segoe UI, Arial, sans-serif" font-size="18">Empirical vs theoretical probabilities with automated insights</text>
+
+  <rect x="36" y="146" width="548" height="248" rx="20" fill="#FFFFFF"/>
+  <text x="64" y="184" fill="#142033" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">Distribution</text>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#52627A">
+    <text x="64" y="228">High Card</text>
+    <text x="64" y="268">Pair</text>
+    <text x="64" y="308">Two Pairs</text>
+    <text x="64" y="348">Three of a Kind</text>
+  </g>
+  <rect x="190" y="212" width="280" height="18" rx="9" fill="#DDE7F4"/>
+  <rect x="190" y="212" width="260" height="18" rx="9" fill="#0F766E"/>
+  <rect x="190" y="252" width="280" height="18" rx="9" fill="#DDE7F4"/>
+  <rect x="190" y="252" width="220" height="18" rx="9" fill="#0F766E"/>
+  <rect x="190" y="292" width="280" height="18" rx="9" fill="#DDE7F4"/>
+  <rect x="190" y="292" width="48" height="18" rx="9" fill="#0F766E"/>
+  <rect x="190" y="332" width="280" height="18" rx="9" fill="#DDE7F4"/>
+  <rect x="190" y="332" width="22" height="18" rx="9" fill="#0F766E"/>
+
+  <rect x="616" y="146" width="548" height="248" rx="20" fill="#FFFFFF"/>
+  <text x="644" y="184" fill="#142033" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">Empirical vs Theoretical Curve</text>
+  <line x1="668" y1="352" x2="1110" y2="352" stroke="#C8D5E6" stroke-width="2"/>
+  <line x1="668" y1="212" x2="668" y2="352" stroke="#C8D5E6" stroke-width="2"/>
+  <polyline points="668,222 760,235 852,308 944,334 1036,343 1110,348" stroke="#0F766E" stroke-width="5" fill="none"/>
+  <polyline points="668,228 760,231 852,300 944,330 1036,344 1110,349" stroke="#E11D48" stroke-width="5" fill="none"/>
+  <line x1="760" y1="224" x2="760" y2="246" stroke="#7C3AED" stroke-width="3" opacity="0.7"/>
+  <line x1="852" y1="292" x2="852" y2="321" stroke="#7C3AED" stroke-width="3" opacity="0.7"/>
+  <circle cx="760" cy="235" r="5" fill="#0F766E"/>
+  <circle cx="852" cy="308" r="5" fill="#0F766E"/>
+  <circle cx="944" cy="334" r="5" fill="#0F766E"/>
+  <circle cx="1036" cy="343" r="5" fill="#0F766E"/>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#52627A">
+    <text x="675" y="382">Empirical</text>
+    <text x="762" y="382">Theoretical</text>
+    <text x="867" y="382">95% CI</text>
+  </g>
+  <circle cx="658" cy="377" r="6" fill="#0F766E"/>
+  <circle cx="744" cy="377" r="6" fill="#E11D48"/>
+  <circle cx="848" cy="377" r="6" fill="#7C3AED"/>
+
+  <rect x="36" y="422" width="548" height="292" rx="20" fill="#FFFFFF"/>
+  <text x="64" y="460" fill="#142033" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">Auto Insights</text>
+  <text x="64" y="500" fill="#142033" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600">Mean absolute error: 0.2841%</text>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="17" fill="#52627A">
+    <text x="64" y="540">• High Card shows the largest current deviation</text>
+    <text x="64" y="574">• Pair remains close to theoretical baseline</text>
+    <text x="64" y="608">• More trials recommended for tighter rare-hand estimates</text>
+  </g>
+  <text x="64" y="656" fill="#142033" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600">Suggested Next Run</text>
+  <text x="64" y="688" fill="#0B7285" font-family="Consolas, monospace" font-size="15">./gradlew simulateAndRenderReport -PreportTrials=30000</text>
+
+  <rect x="616" y="422" width="548" height="292" rx="20" fill="#FFFFFF"/>
+  <text x="644" y="460" fill="#142033" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">Detailed Comparison</text>
+  <rect x="644" y="492" width="492" height="42" rx="10" fill="#EEF3F9"/>
+  <text x="666" y="519" fill="#52627A" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Rank</text>
+  <text x="832" y="519" fill="#52627A" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Empirical</text>
+  <text x="948" y="519" fill="#52627A" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">Theory</text>
+  <text x="1040" y="519" fill="#52627A" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700">CI95</text>
+  <rect x="644" y="546" width="492" height="40" rx="10" fill="#FFF1F1"/>
+  <rect x="644" y="594" width="492" height="40" rx="10" fill="#FFF7F7"/>
+  <rect x="644" y="642" width="492" height="40" rx="10" fill="#FFFFFF" stroke="#EEF3F9"/>
+</svg>

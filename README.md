@@ -7,6 +7,8 @@
 
 A clean Java implementation of five-card draw poker mechanics, hand analysis, and Monte Carlo statistics.
 
+![Report Preview](docs/assets/report-preview.svg)
+
 This project is maintained as an open-source portfolio piece focused on:
 
 - Object-oriented design

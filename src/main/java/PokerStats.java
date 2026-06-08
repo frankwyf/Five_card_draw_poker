@@ -75,15 +75,16 @@ public class PokerStats {
   public void showResults() {
     int hands = HANDS_PER_TRIAL * numTrials;
     out.printf("\n%,d hands dealt\n\n", hands);
-    out.println("Rank              Empirical%  Theory%     AbsError%   Count");
+    out.println("Rank              Empirical%  Theory%     AbsError%   CI95%     Count");
 
     for (PokerHand.HandRank rank : PokerHand.HandRank.values()) {
       int count = rankCounts.get(rank);
       double empirical = 100.0 * count / hands;
       double theory = PokerTheory.theoreticalProbabilityPercent(rank);
       double absError = Math.abs(empirical - theory);
-      out.printf("%-17s %10.4f %10.4f %11.4f %7d\n",
-          rank.getLabel(), empirical, theory, absError, count);
+      double ci95 = confidenceIntervalHalfWidthPercent(count, hands);
+      out.printf("%-17s %10.4f %10.4f %11.4f %8.4f %7d\n",
+          rank.getLabel(), empirical, theory, absError, ci95, count);
     }
   }
 
@@ -92,17 +93,24 @@ public class PokerStats {
     try (PrintWriter writer = new PrintWriter(new File(filename))) {
       writer.println(
         "hand_rank,count,empirical_probability_percent,"
-          + "theoretical_probability_percent,absolute_error_percent"
+          + "theoretical_probability_percent,absolute_error_percent,ci95_half_width_percent"
       );
       for (PokerHand.HandRank rank : PokerHand.HandRank.values()) {
         int count = rankCounts.get(rank);
         double empirical = 100.0 * count / hands;
         double theory = PokerTheory.theoreticalProbabilityPercent(rank);
         double absError = Math.abs(empirical - theory);
-        writer.printf("%s,%d,%.6f,%.6f,%.6f\n",
-            rank.name(), count, empirical, theory, absError);
+        double ci95 = confidenceIntervalHalfWidthPercent(count, hands);
+        writer.printf("%s,%d,%.6f,%.6f,%.6f,%.6f\n",
+            rank.name(), count, empirical, theory, absError, ci95);
       }
     }
+  }
+
+  private double confidenceIntervalHalfWidthPercent(int count, int hands) {
+    double proportion = (double) count / hands;
+    double standardError = Math.sqrt(proportion * (1.0 - proportion) / hands);
+    return 100.0 * 1.96 * standardError;
   }
 
   public static void main(String[] args) {
