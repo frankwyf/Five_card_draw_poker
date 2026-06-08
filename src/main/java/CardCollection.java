@@ -1,6 +1,4 @@
-package comp1721.cwk2;
-
-import java.util.Collections;
+﻿import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -11,7 +9,6 @@ import java.util.List;
  * useful in card games.  It isn't meant to be instantiated itself and
  * is therefore declared as abstract.</p>
  *
- * <p>Provided for use in COMP1721 Coursework 2.</p>
  *
  * @author Nick Efford
  */
@@ -92,3 +89,4 @@ public abstract class CardCollection {
     Collections.sort(cards);
   }
 }
+

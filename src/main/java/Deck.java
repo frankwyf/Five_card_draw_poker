@@ -1,6 +1,4 @@
-package comp1721.cwk2;
-
-import java.util.Collections;
+﻿import java.util.Collections;
 
 /**
  * Representation of a standard 52-card deck.
@@ -51,3 +49,4 @@ public class Deck extends CardCollection {
         Collections.shuffle(cards);
     }
 }
+

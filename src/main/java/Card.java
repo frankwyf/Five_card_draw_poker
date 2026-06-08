@@ -1,9 +1,6 @@
-package comp1721.cwk2;
-
-/**
+﻿/**
  * Representation of a playing card.
  *
- * <p>Provided for use in COMP1721 Coursework 2.</p>
  *
  * @author Nick Efford
  */
@@ -247,3 +244,4 @@ public class Card implements Comparable<Card> {
     return Math.min(rank.ordinal() + 1, 10);
   }
 }
+

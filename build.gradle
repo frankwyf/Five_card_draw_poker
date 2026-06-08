@@ -70,27 +70,27 @@ task style {
 // Running the application
 
 application {
-  mainClass = 'comp1721.cwk2.PokerStats'
+  mainClass = 'PokerStats'
   run {
     description 'Runs PokerStats program.'
     args ('build/log.txt', '5000')
   }
 }
 
-// Generation of Zip file for submission
+// Generation of project archive
 
 task submission(type: Zip) {
   group 'Distribution'
   description 'Generates a project archive.'
 
-  archiveFileName = 'cwk2.zip'
+  archiveFileName = 'five-card-draw-poker.zip'
   destinationDirectory = project.rootDir
 
   from("$project.rootDir") {
-    exclude 'cwk2.zip', 'cwk2-files.zip', '.idea', '.gradle', 'build'
+    exclude 'five-card-draw-poker.zip', '.idea', '.gradle', 'build'
   }
 
   doLast {
-    logger.warn("cwk2.zip generated.")
+    logger.warn("five-card-draw-poker.zip generated.")
   }
 }

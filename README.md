@@ -9,6 +9,15 @@ This project is maintained as an open-source portfolio piece focused on:
 - Automated quality checks
 - Reproducible build and test pipelines
 
+## DA/AI Career Relevance
+
+This repository is designed as a foundation-skills proof point for DA/AI roles.
+
+- Data reasoning: Monte Carlo simulation and empirical probability estimation
+- Engineering quality: test coverage, CI, style checks, and reproducible builds
+- Software fundamentals: object-oriented modeling, exception design, and edge-case handling
+- Experiment readiness: command-line driven trial scaling for quick statistical experiments
+
 ## How The Game Works
 
 In five-card draw, each player is dealt five cards from a standard 52-card deck.
@@ -72,8 +81,8 @@ Example:
 
 ## Project Layout
 
-- src/main/java/comp1721/cwk2: game model and simulation logic
-- src/test/java/comp1721/cwk2: unit tests
+- src/main/java: game model and simulation logic
+- src/test/java: unit tests
 - config/checkstyle: style rules
 - .github/workflows: CI workflows
 
@@ -92,9 +101,15 @@ This repository demonstrates practical Java skills beyond syntax:
 - Writing deterministic, readable tests
 - Shipping a project with open-source hygiene and CI automation
 
+For DA/AI applications, it also shows the ability to connect code correctness with measurable statistical outputs.
+
 ## Contributing
 
 Contributions are welcome. See CONTRIBUTING.md.
+
+## Portfolio Notes
+
+For DA/AI-focused interview framing and extension ideas, see PORTFOLIO_NOTES.md.
 
 ## Security
 

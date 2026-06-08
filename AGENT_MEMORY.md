@@ -5,7 +5,7 @@ This file records persistent maintenance notes for this repository.
 
 ## Repository Decisions
 - Repository root is the outer folder: Five-card _draw_poker.
-- Coursework artifacts (PDFs, zip exports, IDE caches) are excluded from version control.
+- Large local artifacts (PDFs, zip exports, IDE caches) are excluded from version control.
 - Git history is intentionally reset to a single clean open-source initial commit.
 
 ## Build and Test

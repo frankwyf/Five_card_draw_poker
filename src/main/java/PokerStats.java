@@ -1,6 +1,4 @@
-package comp1721.cwk2;
-
-import java.io.File;
+﻿import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintWriter;
 
@@ -9,7 +7,6 @@ import static java.lang.System.out;
 /**
  * Program to estimate probabilities of different five-card poker hands.
  *
- * <p>Provided for COMP1721 Coursework 2.</p>
  *
  * @author Nick Efford
  */
@@ -156,3 +153,4 @@ public class PokerStats {
     }
   }
 }
+

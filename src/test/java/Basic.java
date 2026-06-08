@@ -1,6 +1,4 @@
-// Correctness testing for COMP1721 Coursework 2 (Basic Solution)
-
-package comp1721.cwk2;
+﻿// Core correctness tests for poker model
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -194,3 +192,4 @@ public class Basic {
     );
   }
 }
+

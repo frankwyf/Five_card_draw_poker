@@ -1,6 +1,4 @@
-package comp1721.cwk2;
-
-import org.junit.jupiter.api.DisplayName;
+﻿import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -16,3 +14,4 @@ public class PokerStatsValidationTest {
         new PokerStats("build/log.txt", -5));
   }
 }
+

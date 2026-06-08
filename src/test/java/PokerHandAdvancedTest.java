@@ -1,6 +1,4 @@
-package comp1721.cwk2;
-
-import org.junit.jupiter.api.BeforeAll;
+﻿import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -52,3 +50,4 @@ public class PokerHandAdvancedTest {
     assertThat(hand.isStraight(), is(false));
   }
 }
+

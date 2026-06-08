@@ -1,6 +1,4 @@
-// Correctness testing for COMP1721 Coursework 2 (Full Solution)
-
-package comp1721.cwk2;
+﻿// Extended correctness tests for poker model
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -156,3 +154,4 @@ public class Full {
     assertThat(highAceStraight.isStraight(), is(true));
   }
 }
+

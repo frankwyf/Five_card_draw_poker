@@ -18,3 +18,6 @@ All notable changes to this project are documented in this file.
 - Improved PokerStats argument handling and validation
 - Upgraded Gradle build script with Java 17 toolchain and JaCoCo reporting
 - Rewrote README for portfolio-oriented project presentation
+- Flattened source layout to src/main/java and src/test/java only
+- Removed all legacy academic/package naming from code and build config
+- Enhanced README messaging for DA/AI job portfolio positioning
