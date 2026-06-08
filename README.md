@@ -92,9 +92,17 @@ One-click simulation + report pipeline:
 
 	.\gradlew.bat simulateAndRenderReport
 
+Custom one-click run (example with 50,000 trials and custom outputs):
+
+	.\gradlew.bat simulateAndRenderReport -PreportTrials=50000 -PreportLogOut=build/custom-log.txt -PstatsCsvOut=build/custom-stats.csv -PstatsCsvIn=build/custom-stats.csv -PreportHtmlOut=build/custom-report.html
+
 Repeated-run stability experiment (outputs aggregate error statistics):
 
 	.\gradlew.bat runStabilityExperiment
+
+Custom experiment (example with 20 runs, 8,000 trials/run):
+
+	.\gradlew.bat runStabilityExperiment -PexperimentRuns=20 -PexperimentTrials=8000 -PexperimentOut=build/exp-20x8000.csv
 
 Default experiment summary path: build/experiment-summary.csv
 
@@ -131,6 +139,7 @@ Example:
 - Unit tests run on every push and pull request
 - Checkstyle runs in CI
 - JaCoCo coverage report is generated during test phase
+- Tagged releases (`v*`) auto-generate and upload analytics artifacts
 
 ## Why This Project
 

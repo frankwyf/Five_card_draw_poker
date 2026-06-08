@@ -20,6 +20,7 @@ It intentionally combines domain modeling, statistical simulation, and deliverab
 - Input validation and exception handling for edge cases
 - CI and testing for reproducibility and maintainability
 - Java 8+ compatibility to lower runtime friction across environments
+- Parameterized task entrypoints to support repeatable experiment tuning
 
 ## Report Interpretation
 
@@ -54,6 +55,15 @@ $$
    - macOS/Linux: `./gradlew runStabilityExperiment`
 
    Output: `build/experiment-summary.csv`
+
+4. For configurable runs, task inputs can be overridden with Gradle properties.
+
+   Example:
+
+   - `-PreportTrials=50000`
+   - `-PexperimentRuns=20`
+
+5. On tag pushes matching `v*`, GitHub Actions automatically publishes report artifacts in a release.
 
 ## Suggested Future Extensions
 

@@ -88,7 +88,10 @@ tasks.register('renderReport', JavaExec) {
   description = 'Generates an HTML report from CSV simulation output.'
   classpath = sourceSets.main.runtimeClasspath
   mainClass = 'PokerReport'
-  args('build/stats.csv', 'build/stats-report.html')
+  args(
+    project.findProperty('statsCsvIn') ?: 'build/stats.csv',
+    project.findProperty('reportHtmlOut') ?: 'build/stats-report.html'
+  )
 }
 
 tasks.register('simulateForReport', JavaExec) {
@@ -96,7 +99,11 @@ tasks.register('simulateForReport', JavaExec) {
   description = 'Runs simulation and exports CSV for report generation.'
   classpath = sourceSets.main.runtimeClasspath
   mainClass = 'PokerStats'
-  args('build/log.txt', '10000', 'build/stats.csv')
+  args(
+    project.findProperty('reportLogOut') ?: 'build/log.txt',
+    project.findProperty('reportTrials') ?: '10000',
+    project.findProperty('statsCsvOut') ?: 'build/stats.csv'
+  )
 }
 
 tasks.named('renderReport') {
@@ -114,7 +121,11 @@ tasks.register('runStabilityExperiment', JavaExec) {
   description = 'Runs repeated simulations and outputs stability summary CSV.'
   classpath = sourceSets.main.runtimeClasspath
   mainClass = 'PokerExperiment'
-  args('10', '5000', 'build/experiment-summary.csv')
+  args(
+    project.findProperty('experimentRuns') ?: '10',
+    project.findProperty('experimentTrials') ?: '5000',
+    project.findProperty('experimentOut') ?: 'build/experiment-summary.csv'
+  )
 }
 
 // Generation of project archive

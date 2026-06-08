@@ -17,6 +17,7 @@ All notable changes to this project are documented in this file.
 - Public project explanation document for open-source readers
 - Theoretical probability baseline utility for all hand ranks
 - Repeated-run experiment runner for stability summary generation
+- Release workflow for publishing analytics artifacts on version tags
 
 ### Changed
 
@@ -36,3 +37,4 @@ All notable changes to this project are documented in this file.
 - Added one-click simulation-and-report Gradle task
 - Upgraded HTML report with curve comparison and error heat styling
 - Added automatic report insights section for top-error rank interpretation
+- Added parameterized Gradle task inputs for configurable simulations/experiments

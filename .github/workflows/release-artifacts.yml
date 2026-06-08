@@ -1,0 +1,48 @@
+name: Release Artifacts
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-report-artifacts:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew
+
+      - name: Build and test
+        run: ./gradlew --no-daemon clean test
+
+      - name: Generate report artifacts
+        run: ./gradlew --no-daemon simulateAndRenderReport runStabilityExperiment
+
+      - name: Package artifacts
+        run: |
+          mkdir -p dist
+          cp build/stats.csv dist/stats.csv
+          cp build/stats-report.html dist/stats-report.html
+          cp build/experiment-summary.csv dist/experiment-summary.csv
+          tar -czf dist/poker-analytics-artifacts.tar.gz -C dist stats.csv stats-report.html experiment-summary.csv
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/stats.csv
+            dist/stats-report.html
+            dist/experiment-summary.csv
+            dist/poker-analytics-artifacts.tar.gz
+          generate_release_notes: true
